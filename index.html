@@ -285,6 +285,10 @@
   .svc-desc{background:rgba(10,18,38,.45);border-color:rgba(233,196,106,.4)} .svc-desc p{color:#e8ecff} .svc-desc summary{color:#ffd166}
   input.t,textarea{background:rgba(255,250,240,.92)}
   .day.off{opacity:.35} .cal-head button{background:rgba(10,18,38,.6)!important;color:#ffd166!important}
+
+  .cal-grid,.cal-dow{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;width:100%;box-sizing:border-box}
+  .day{width:100%!important;min-width:0!important;aspect-ratio:1;padding:0!important}
+  .card{overflow:hidden}
 </style>
 </head>
 <body>
