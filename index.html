@@ -431,7 +431,7 @@ function updateMonthStamp() {
   if (note) {
     note.textContent = unreleasedInMonth > 0
       ? `${releasedInMonth} of ${count} dates released · ${unreleasedInMonth} dates will open soon for this month (dates open ${(state.monthInfo && state.monthInfo.bookAheadDays) || RELEASE_DAYS} days ahead) · ఈ నెలలో మరిన్ని తేదీలు త్వరలో తెరుచుకుంటాయి`
-      : `${releasedInMonth} of ${count} dates released · all dates for this month are open`;
+      : `${releasedInMonth} of ${count} dates released · no more dates to open for this month`;
   }
   const text = $('monthStampText');
   let show = false;
