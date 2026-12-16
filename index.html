@@ -61,6 +61,7 @@
   .month-stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
   .month-stamp span{transform:rotate(-12deg);border:3px double #B3261E;color:#B3261E;background:rgba(255,255,255,.82);border-radius:10px;padding:8px 18px;text-align:center;font:700 22px Poppins,'Noto Sans Telugu',sans-serif;letter-spacing:2px;text-transform:uppercase;box-shadow:0 4px 14px rgba(179,38,30,.18);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) both}
   .month-stamp small{display:block;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;margin-top:2px}
+  .month-stamp span.small{font-size:16px;letter-spacing:1px}
   @keyframes stampIn{0%{opacity:0;transform:rotate(-12deg) scale(2.2)}60%{opacity:1;transform:rotate(-12deg) scale(.94)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
   @media (prefers-reduced-motion: reduce){.month-stamp span{animation:none}}
   .wd{font-size:11px;color:var(--dim);padding:4px 0}
@@ -166,9 +167,10 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
       </div>
       <div class="cal-wrap">
         <div class="grid" id="cal"></div>
-        <div class="month-stamp hidden" id="monthStamp" aria-live="polite"><span>Fully Booked<small>ఈ నెల బుక్ అయిపోయింది</small></span></div>
+        <div class="month-stamp hidden" id="monthStamp" aria-live="polite"><span id="monthStampText">Fully Booked<small>ఈ నెల బుక్ అయిపోయింది</small></span></div>
       </div>
       <p class="muted">3 sessions a day · grey dates are full or unavailable</p>
+      <p class="muted" id="releaseNote"></p>
     </div>
 
     <div class="card" id="slotCard">
@@ -253,6 +255,7 @@ const ASPECTS = [
 ];
 const SLOTS = [{ id: '11:00', label: '11:00 AM' }, { id: '17:00', label: '5:00 PM' }, { id: '19:30', label: '7:30 PM' }];
 const MAX_MONTHS_AHEAD = 1;   // bookings open 30 days ahead
+const RELEASE_DAYS = 30;      // Apps Script releases dates up to 30 days ahead
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
@@ -317,6 +320,7 @@ async function loadMonth() {
     const res = await fetch(`${API}?action=month&ym=${ym}`).then(r => r.json());
     if (!res.ok) throw new Error(res.error);
     state.days = res.days;
+    state.monthInfo = (typeof res.releasedDays === 'number') ? res : null;
     state.open = res.open !== false;
     $('closedNote').classList.toggle('hidden', state.open);
     updateButton();
@@ -332,16 +336,56 @@ function updateMonthStamp() {
   const stamp = $('monthStamp');
   if (!stamp) return;
   const count = new Date(view.y, view.m, 0).getDate();
-  const todayYmd = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-  let upcoming = 0, free = 0;
+  const ymdOf = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+  const todayYmd = ymdOf(today);
+  const releaseUntil = new Date(today.getFullYear(), today.getMonth(), today.getDate() + RELEASE_DAYS);
+  const releaseYmd = ymdOf(releaseUntil);
+  const monthEndYmd = `${view.y}-${pad(view.m)}-${pad(count)}`;
+  // Only dates inside the release window can be booked. Dates beyond it look
+  // empty in the Apps Script data but are not booked yet, just unreleased.
+  let releasedUpcoming = 0, free = 0;
   for (let d = 1; d <= count; d++) {
     const ymd = `${view.y}-${pad(view.m)}-${pad(d)}`;
-    if (ymd < todayYmd) continue;
-    upcoming++;
+    if (ymd < todayYmd || ymd > releaseYmd) continue;
+    releasedUpcoming++;
     free += (state.days[ymd] || []).length;
   }
-  const fullyBooked = state.open !== false && upcoming > 0 && free === 0;
-  stamp.classList.toggle('hidden', !fullyBooked);
+  let hasUnreleased = monthEndYmd > releaseYmd && monthEndYmd >= todayYmd;
+  let releasedInMonth = 0;
+  for (let d = 1; d <= count; d++) {
+    if (`${view.y}-${pad(view.m)}-${pad(d)}` <= releaseYmd) releasedInMonth++;
+  }
+  let unreleasedInMonth = count - releasedInMonth;
+  // Prefer the exact counts from Apps Script when available.
+  if (state.monthInfo) {
+    releasedInMonth = state.monthInfo.releasedDays;
+    unreleasedInMonth = state.monthInfo.unreleasedDays;
+    hasUnreleased = unreleasedInMonth > 0 && monthEndYmd >= todayYmd;
+    if (typeof state.monthInfo.freeSlots === 'number') free = state.monthInfo.freeSlots;
+    if (releasedInMonth > 0 && releasedUpcoming === 0) releasedUpcoming = releasedInMonth;
+  }
+  const note = $('releaseNote');
+  if (note) {
+    note.textContent = unreleasedInMonth > 0
+      ? `${releasedInMonth} of ${count} dates released · ${unreleasedInMonth} dates will open soon for this month (dates open ${(state.monthInfo && state.monthInfo.bookAheadDays) || RELEASE_DAYS} days ahead) · ఈ నెలలో మరిన్ని తేదీలు త్వరలో తెరుచుకుంటాయి`
+      : `${releasedInMonth} of ${count} dates released · all dates for this month are open`;
+  }
+  const text = $('monthStampText');
+  let show = false;
+  if (state.open !== false && free === 0 && releasedUpcoming > 0 && !hasUnreleased) {
+    text.innerHTML = 'Fully Booked<small>ఈ నెల బుక్ అయిపోయింది</small>';
+    text.className = '';
+    show = true;
+  } else if (state.open !== false && free === 0 && releasedUpcoming > 0 && hasUnreleased) {
+    text.innerHTML = `Released Dates Full<small>${unreleasedInMonth} dates will open soon for this month · ఈ నెలలో మరిన్ని తేదీలు త్వరలో తెరుచుకుంటాయి</small>`;
+    text.className = 'small';
+    show = true;
+  } else if (state.open !== false && releasedUpcoming === 0 && hasUnreleased) {
+    text.innerHTML = `Dates Open Soon<small>${unreleasedInMonth} dates will open soon for this month · ఈ నెల తేదీలు త్వరలో తెరుచుకుంటాయి</small>`;
+    text.className = 'small';
+    show = true;
+  }
+  stamp.classList.toggle('hidden', !show);
 }
 
 function renderCal() {
