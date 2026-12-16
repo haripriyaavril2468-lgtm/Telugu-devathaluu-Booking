@@ -185,9 +185,9 @@
 
   /* ===== Step scenes like Hari reference: giant word, pastel state, floating signs ===== */
   main{max-width:680px}
-  .card{position:relative;overflow:hidden;min-height:88svh;display:flex;flex-direction:column;justify-content:center;margin:26px 0;padding:34px 24px;opacity:.25;transform:scale(.965);transition:opacity .45s ease,transform .45s ease,background .45s ease}
+  .card{position:relative;overflow:hidden;min-height:82svh;display:flex;flex-direction:column;justify-content:flex-start;margin:26px 0;padding:34px 24px;opacity:.25;transform:scale(.965);transition:opacity .45s ease,transform .45s ease,background .45s ease}
   .card.inview{opacity:1;transform:scale(1)}
-  .card:before{content:attr(data-word);position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:700 clamp(64px,17vw,132px)/1 'Cormorant Garamond',serif;letter-spacing:-2px;white-space:nowrap;opacity:.13;pointer-events:none;z-index:0}
+  .card:before{content:attr(data-word);position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:700 clamp(64px,17vw,132px)/1 'Cormorant Garamond',serif;letter-spacing:-2px;white-space:nowrap;opacity:.22;pointer-events:none;z-index:0}
   .card>*{position:relative;z-index:1}
   .card:after{content:attr(data-float);position:absolute;right:14px;top:10px;font-size:54px;color:rgba(122,31,31,.16);pointer-events:none;animation:floaty 5s ease-in-out infinite;z-index:0}
   @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
@@ -195,7 +195,7 @@
   .card:nth-of-type(2){background:linear-gradient(180deg,#f7e8ee,#ecd3dd)} .card:nth-of-type(2):before{color:#6d1a2d}
   .card:nth-of-type(3){background:linear-gradient(180deg,#eceaff,#d9d4ff)} .card:nth-of-type(3):before{color:#1d2a6b}
   .card:nth-of-type(4){background:linear-gradient(180deg,#e6f4ef,#cfe8dc)} .card:nth-of-type(4):before{color:#0f4c5c}
-  .step-arrows{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px}
+  .step-arrows{position:fixed;left:14px;bottom:18px;z-index:60;display:flex;gap:10px}
   .step-arrows button{width:46px;height:46px;border-radius:50%;border:2px double #b8860b;background:rgba(255,250,240,.94);color:#6d1a12;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
   @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.card:after{animation:none}}
 </style>
