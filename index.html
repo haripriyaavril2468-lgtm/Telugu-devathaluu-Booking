@@ -712,7 +712,7 @@ nav.children[1].onclick=function(){var i=Math.min(cards.length-1,current+1);card
 <script>
 (function(){var c=document.getElementById('petals');if(!c)return;var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(devicePixelRatio||1,2),scrollBoost=0,lastY=scrollY;
 var cols=['255,183,197','255,209,102','255,143,171','244,206,211','255,170,90'];
-function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;var n=Math.min(90,Math.round(innerWidth/14));
+function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;var n=Math.min(34,Math.round(innerWidth/30));
 P=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,r:(9+Math.random()*13)*dpr,a:Math.random()*6.28,va:(Math.random()-.5)*.02,vy:(.25+Math.random()*.7)*dpr,vx:(Math.random()-.5)*.4*dpr,col:cols[Math.floor(Math.random()*cols.length)],ph:Math.random()*6.28};});}
 function flower(p,t){var sway=Math.sin(t/900+p.ph)*18*dpr;x.save();x.translate(p.x+sway,p.y);x.rotate(Math.sin(t/1400+p.ph)*.18);
 function petal(rot,len,wid,c1,c2){x.save();x.rotate(rot);var g=x.createLinearGradient(0,0,0,-len);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-wid,-len*.45,0,-len);x.quadraticCurveTo(wid,-len*.45,0,0);x.fill();x.restore();}
