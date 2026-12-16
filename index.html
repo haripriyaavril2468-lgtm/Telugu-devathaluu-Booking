@@ -6,7 +6,7 @@
 <title>Telugu Devathaluu – Book a Consultation</title>
 <meta name="theme-color" content="#06222A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bayon&family=Cormorant+Garamond:wght@500;700&family=Noto+Sans+Telugu:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bayon&family=Cormorant+Garamond:wght@500;700&family=Noto+Sans+Telugu:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
   :root{--peacock:#0F4C5C;--peacock2:#0B3A47;--teal:#2A9D8F;--gold:#E9C46A;--gold2:#C9A227;--bg:#EEF6F5;--ink:#0B2E36;--dim:#3F6E74;--line:#BFDCD8}
@@ -234,6 +234,18 @@
   .btn{background:#e33529;border:none;font-family:Bayon,sans-serif;letter-spacing:2px;box-shadow:0 10px 24px rgba(227,53,41,.35)}
   .svc,.slot,.aspect{border:1.5px solid #222;background:#fff;box-shadow:none;font-family:Poppins,sans-serif}
   .svc.on,.slot.sel,.aspect.on,.day.sel{background:#e33529;border-color:#e33529;color:#fff}
+
+  /* ===== Cute buttons ===== */
+  .btn,.svc,.slot,.aspect,.day,.cal-head button,.step-arrows button{border-radius:999px!important;border:2px solid #fff!important;box-shadow:0 6px 0 rgba(165,31,20,.25),0 12px 24px rgba(90,45,10,.16)!important;font-family:'Baloo 2',Poppins,sans-serif!important;transition:transform .18s ease,box-shadow .18s ease}
+  .btn{background:linear-gradient(180deg,#ff7a6b,#e33529)!important;font-size:24px;padding:16px}
+  .svc{background:linear-gradient(180deg,#fff,#fff1f2)!important;padding:16px 18px}
+  .slot,.aspect{background:linear-gradient(180deg,#fff,#fef3c7)!important;padding:13px 18px}
+  .day{background:#fff!important;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .btn:hover,.svc:hover,.slot:hover,.aspect:hover,.day:hover{transform:translateY(-3px) scale(1.02)}
+  .btn:active,.svc:active,.slot:active,.aspect:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 rgba(165,31,20,.25)!important}
+  .svc.on,.slot.sel,.aspect.on,.day.sel{background:linear-gradient(180deg,#ff8fab,#e33529)!important;color:#fff!important}
+  h2{font-family:'Baloo 2',sans-serif!important;text-transform:none}
+  header h1{font-family:'Baloo 2',sans-serif!important}
 </style>
 </head>
 <body>
