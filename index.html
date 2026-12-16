@@ -41,6 +41,21 @@
   .svc input{display:none}
   .svc.on{border-color:var(--peacock);background:#E3F2EF}
   .svc b{color:var(--ink)} .svc span.p{font-weight:600;color:var(--peacock)}
+  .svc-wrap{margin:8px 0}.svc-wrap .svc{margin:0}
+  .svc-desc{border:1.5px solid var(--line);border-top:none;border-radius:0 0 12px 12px;padding:0 14px;background:#FBFDF8}
+  .svc-desc summary{cursor:pointer;color:var(--peacock);font-size:13px;font-weight:600;padding:9px 0;list-style:none}
+  .svc-desc summary::-webkit-details-marker{display:none}
+  .svc-desc summary:after{content:' +';color:var(--gold2)}
+  .svc-desc[open] summary:after{content:' –'}
+  .svc-desc p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0 0 10px}
+  .svc-desc .best{color:var(--dim)}
+  .aspects{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .aspect{border:1.5px solid var(--teal);background:#fff;color:var(--peacock);border-radius:999px;padding:8px 12px;font:500 13px Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer}
+  .aspect.on{background:var(--peacock);color:var(--gold);border-color:var(--peacock)}
+  .aspect-hint{font-size:12px;color:var(--dim);margin:4px 0 0}
+  .about-tarot p{font-size:14.5px;line-height:1.75;margin:0 0 12px}
+  .about-tarot .drop{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--peacock);line-height:1.45}
+  .about-tarot .te-line{font-family:'Noto Sans Telugu',sans-serif;color:var(--dim);font-size:13.5px}
   .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
   .cal-head button{border:none;background:#E3F2EF;color:var(--peacock);border-radius:8px;width:36px;height:36px;font-size:18px;cursor:pointer}
   .cal-head button:disabled{opacity:.3}
@@ -166,13 +181,29 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
         <div><label class="f">Birth time</label><input class="t" id="bTime" type="time"></div>
       </div>
       <label class="f">Birth place</label><input class="t" id="bPlace" placeholder="City, State">
-      <label class="f">Your question (optional)</label><textarea id="question" rows="3"></textarea>
+      <label class="f">Choose any two aspects of your life *<span class="te">మీ జీవితంలో ఏవైనా రెండు అంశాలను ఎంచుకోండి</span></label>
+      <p class="muted" style="margin:0">Please choose only two, so your session can go deep instead of trying to cover everything at once.</p>
+      <div class="aspects" id="aspects" role="group" aria-label="Choose any two aspects of your life"></div>
+      <p class="aspect-hint" id="aspectHint">0 of 2 selected</p>
+      <label class="f">Your question (optional)</label><textarea id="question" rows="3" placeholder="If you wish, tell me a little about what is on your heart."></textarea>
 
       <div class="msg err hidden" id="closedNote" style="display:block;background:#fff6e0;color:#7a5200">🙏 <b>Bookings are paused for 2 days</b> while we upgrade our website to serve you better. Thank you for your patience.<br><span style="font-family:'Noto Sans Telugu',sans-serif">మెరుగైన సేవ కోసం మా వెబ్‌సైట్‌ను అప్‌డేట్ చేస్తున్నాం. 2 రోజులు బుకింగ్‌లు నిలిపివేయబడ్డాయి. మీ ఓపికకు ధన్యవాదాలు.</span><br><a href="https://wa.me/919110758372?text=Namaste%21%20I%20have%20a%20question%20about%20a%20consultation." target="_blank" rel="noopener" style="color:#0F4C5C;font-weight:600">Questions? Message us on WhatsApp →</a></div>
       <div class="msg" id="msg"></div>
       <button class="btn" id="payBtn" disabled>Pay &amp; Book</button>
       <p class="muted" style="text-align:center">Secure payment by Razorpay · UPI, cards, netbanking</p>
       <p class="muted" style="text-align:center">Free rescheduling (inform us 1 day before, minimum 5 hours) · Full refund if you cancel before your session · <a href="policies.html#refund">Details</a></p>
+    </div>
+  </section>
+
+  <!-- ABOUT TAROT -->
+  <section id="about-tarot">
+    <div class="card about-tarot">
+      <h2><span>About Tarot<span class="te">టారో గురించి</span></span></h2>
+      <p class="drop">A Tarot deck is a small gallery you can hold in your hands — seventy-eight painted scenes of love, loss, courage, waiting, beginning again.</p>
+      <p>Tarot began centuries ago in Renaissance Italy, where beautifully hand-painted cards were made for noble families to play with, admire, and tell stories through. Over time, readers began to notice something gentle and strange: when a person sat with a question and turned the cards over, the images seemed to speak back. A tower, a star, a woman pouring water under the moon — these were not random pictures. They were mirrors.</p>
+      <p>That is how I see Tarot. It is not here to frighten you, and it does not lock your future into one fixed line. A reading is a conversation. The cards show the energy around your situation, the pattern you may be repeating, the choice in front of you, and the part of the story that is quietly asking for your attention. Sometimes the answer is clear. Sometimes the cards simply help you ask a better question — and that, too, is guidance.</p>
+      <p>Many people come to me and ask, “Akka, what actually is Tarot?” My honest answer is this: come as you are, with the question that has been sitting in your heart. We will look at the cards together, slowly and kindly, and leave with a little more light than we started with.</p>
+      <p class="te-line">టారో అంటే భయపెట్టే భవిష్యత్తు కాదు. మీ మనసులో ఉన్న ప్రశ్నను, కార్డుల చిత్రాల ద్వారా ప్రశాంతంగా అర్థం చేసుకునే ఒక మార్గం.</p>
     </div>
   </section>
 
@@ -211,9 +242,20 @@ const WHATSAPP = '919110758372';
 
 // Prices shown here are for display only – the real price is set in Apps Script.
 const SERVICES = [
-  { id: 'vedic', name: 'Vedic Astrology', te: 'వేద జ్యోతిష్యం', amount: 1500 },
-  { id: 'combo', name: 'Vedic Astrology + Tarot', te: 'వేద జ్యోతిష్యం + టారో', amount: 2500 },
-  { id: 'tarot', name: 'Tarot Card Reading', te: 'టారో కార్డ్ రీడింగ్', amount: 1000 },
+  { id: 'vedic', name: 'Vedic Astrology', te: 'వేద జ్యోతిష్యం', amount: 1500,
+    desc: 'This is a reading of your birth chart — the map of the sky at the moment you were born. Together we look at your strengths, the patterns that keep repeating, the dasha period you are running, and the transits moving through your life right now. It is especially helpful when you want to understand timing: why something is delayed, when a phase may change, and what remedies or simple practices can support you. Think of it as understanding the season of your life, so you stop blaming yourself for winter and learn how to prepare for spring.',
+    best: 'Best for: career direction, marriage timing, long-standing patterns, and questions where timing matters.' },
+  { id: 'combo', name: 'Vedic Astrology + Tarot', te: 'వేద జ్యోతిష్యం + టారో', amount: 2500,
+    desc: 'This is my most complete session. First, your birth chart shows the deeper story — your nature, your current dasha, and the larger timing of your life. Then Tarot brings us into the present moment: the people, choices, and feelings around your question right now. The chart tells us why this phase has come; the cards help us see how to walk through it. If your heart and your horoscope both have something to say, this is where we listen to both.',
+    best: 'Best for: important decisions, relationships, career changes, and questions that feel both emotional and practical.' },
+  { id: 'tarot', name: 'Tarot Card Reading', te: 'టారో కార్డ్ రీడింగ్', amount: 1000,
+    desc: 'Tarot is a reading through images. You bring a question that has been sitting in your heart, and we turn the cards together to see the energy around your situation, what may be hidden, and what choice is asking for your attention. It does not force a fixed future on you, and it is never meant to frighten you. A good Tarot reading feels like someone switching on a soft light in a room you already know — suddenly, you can see where you are standing.',
+    best: 'Best for: love and relationships, a confusing situation, a decision you keep going back and forth on, and finding clarity for the next step.' },
+];
+const ASPECTS = [
+  'Career & Job', 'Love & Relationships', 'Marriage', 'Finance & Money',
+  'Business', 'Education', 'Health & Wellbeing', 'Family',
+  'Children', 'Foreign & Travel', 'Property', 'Spiritual Growth'
 ];
 const SLOTS = [{ id: '11:00', label: '11:00 AM' }, { id: '17:00', label: '5:00 PM' }, { id: '19:30', label: '7:30 PM' }];
 const MAX_MONTHS_AHEAD = 1;   // bookings open 30 days ahead
@@ -221,7 +263,7 @@ const MAX_MONTHS_AHEAD = 1;   // bookings open 30 days ahead
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const rupees = n => '₹' + Number(n).toLocaleString('en-IN');
-const state = { service: null, date: null, slot: null, days: {} };
+const state = { service: null, date: null, slot: null, days: {}, aspects: [] };
 const today = new Date();
 let view = { y: today.getFullYear(), m: today.getMonth() + 1 };
 
@@ -237,12 +279,35 @@ async function api(data) {
 /* ---- services ---- */
 function renderServices() {
   $('services').innerHTML = SERVICES.map(s =>
-    `<label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label>`).join('');
+    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this? · ఇది ఏమిటి?</summary><p>${s.desc}</p><p class="best">${s.best}</p></details></div>`).join('');
   document.querySelectorAll('.svc').forEach(el => el.onclick = () => {
     state.service = el.dataset.id;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === el));
     updateButton();
   });
+}
+
+/* ---- life aspects: choose any two ---- */
+function renderAspects() {
+  $('aspects').innerHTML = ASPECTS.map(a =>
+    `<button type="button" class="aspect${state.aspects.includes(a) ? ' on' : ''}" data-a="${a}" aria-pressed="${state.aspects.includes(a)}">${a}</button>`).join('');
+  document.querySelectorAll('.aspect').forEach(el => el.onclick = () => {
+    const a = el.dataset.a;
+    if (state.aspects.includes(a)) {
+      state.aspects = state.aspects.filter(x => x !== a);
+    } else if (state.aspects.length >= 2) {
+      showMsg('Please choose only two aspects for this session, so we can go deep into both. / ఈ సెషన్ కోసం దయచేసి రెండు అంశాలను మాత్రమే ఎంచుకోండి.');
+      return;
+    } else {
+      state.aspects.push(a);
+    }
+    clearMsg();
+    renderAspects();
+    updateButton();
+  });
+  $('aspectHint').textContent = state.aspects.length === 2
+    ? '2 of 2 selected: ' + state.aspects.join(' · ')
+    : state.aspects.length + ' of 2 selected';
 }
 
 /* ---- calendar ---- */
@@ -301,7 +366,7 @@ $('next').onclick = () => { if (++view.m > 12) { view.m = 1; view.y++; } loadMon
 
 function updateButton() {
   const s = SERVICES.find(x => x.id === state.service);
-  const ready = s && state.date && state.slot && state.open !== false;
+  const ready = s && state.date && state.slot && state.aspects.length === 2 && state.open !== false;
   $('payBtn').disabled = !ready;
   $('payBtn').textContent = state.open === false ? 'Bookings paused for 2 days' : (s ? `Pay ${rupees(s.amount)} & Book` : 'Pay & Book');
 }
@@ -309,9 +374,12 @@ function updateButton() {
 function details() {
   const d = {
     service: state.service, name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
-    birthDate: $('bDate').value, birthTime: $('bTime').value, birthPlace: $('bPlace').value.trim(), question: $('question').value.trim(),
+    birthDate: $('bDate').value, birthTime: $('bTime').value, birthPlace: $('bPlace').value.trim(),
+    aspects: state.aspects.slice(),
+    question: 'Focus areas (2): ' + state.aspects.join(', ') + ($('question').value.trim() ? '\nQuestion: ' + $('question').value.trim() : ''),
   };
   if (!d.service) throw new Error('Please choose a consultation.');
+  if (state.aspects.length !== 2) throw new Error('Please choose any two aspects of your life for this session.');
   if (!d.name) throw new Error('Please enter your name.');
   if (d.phone.replace(/\D/g, '').length < 10) throw new Error('Please enter your WhatsApp number.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) throw new Error('Please enter a valid email.');
@@ -386,7 +454,7 @@ function showReceipt(c) {
   const timer = setInterval(tick, 1000);
 }
 
-renderServices();
+renderServices(); renderAspects();
 loadMonth();
 </script>
 </body>
