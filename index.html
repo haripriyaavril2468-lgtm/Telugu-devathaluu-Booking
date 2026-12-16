@@ -309,6 +309,7 @@ async function loadMonth() {
   const ym = `${view.y}-${pad(view.m)}`;
   $('monthLabel').textContent = new Date(view.y, view.m - 1, 1).toLocaleString('en-IN', { month: 'long', year: 'numeric' });
   $('cal').innerHTML = '<p class="muted" style="grid-column:1/-1">Loading dates…</p>';
+  $('monthStamp').classList.add('hidden');
   const monthsAhead = (view.y - today.getFullYear()) * 12 + (view.m - 1 - today.getMonth());
   $('prev').disabled = monthsAhead <= 0;
   $('next').disabled = monthsAhead >= MAX_MONTHS_AHEAD;
