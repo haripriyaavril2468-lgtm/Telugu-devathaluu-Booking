@@ -76,7 +76,8 @@
   label.f{display:block;font-size:13px;margin:10px 0 4px;color:var(--dim)}
   input.t,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:15px Poppins;background:#FAFDFC;color:var(--ink)}
   input.t:focus,textarea:focus{outline:none;border-color:var(--peacock)}
-  .row{display:flex;gap:10px}.row>div{flex:1}
+  .row{display:flex;gap:10px}.row>div{flex:1 1 0;min-width:0}
+  input[type="date"].t,input[type="time"].t{min-width:0;max-width:100%;-webkit-min-logical-width:0}
   .btn{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--peacock),var(--peacock2));color:var(--gold);font:600 17px Poppins;cursor:pointer;margin-top:14px;box-shadow:0 4px 10px rgba(15,76,92,.3)}
   .btn:disabled{opacity:.45}
   .btn.wa{background:#25D366;color:#fff;box-shadow:none}
