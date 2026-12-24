@@ -359,6 +359,8 @@
 
   body:before,body:after{display:none!important}
   @media(max-width:560px){header,main,footer{margin-left:0;margin-right:0}.hero-art{width:min(92vw,560px)!important;max-width:92vw!important}}
+
+  .step-arrows{display:none!important}
 </style>
 </head>
 <body>
@@ -445,9 +447,9 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
       <label class="f">Full name *</label><input class="t" id="name" autocomplete="name">
       <label class="f">WhatsApp number * (we will call you on this number)</label><input class="t" id="phone" inputmode="tel" placeholder="10-digit number (add country code if outside India)">
       <label class="f">Email (receipt is sent here) *</label><input class="t" id="email" type="email" autocomplete="email">
-      <label class="f">Birth date</label><input class="t" id="bDate" type="date">
-      <label class="f">Birth time</label><input class="t" id="bTime" type="time">
-      <label class="f">Birth place</label><input class="t" id="bPlace" placeholder="City, State">
+      <label class="f">Birth date *</label><input class="t" id="bDate" type="date">
+      <label class="f">Birth time * (exact time if known, otherwise approximate)</label><input class="t" id="bTime" type="time">
+      <label class="f">Birth place *</label><input class="t" id="bPlace" placeholder="City, State">
       <label class="f">Choose any two aspects of your life *<span class="te">మీ జీవితంలో ఏవైనా రెండు అంశాలను ఎంచుకోండి</span></label>
       <p class="muted" style="margin:0">Please choose only two, so your session can go deep instead of trying to cover everything at once.</p>
       <div class="aspects" id="aspects" role="group" aria-label="Choose any two aspects of your life"></div>
@@ -698,6 +700,9 @@ function details() {
   if (!d.name) throw new Error('Please enter your name.');
   if (d.phone.replace(/\D/g, '').length < 10) throw new Error('Please enter your WhatsApp number.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) throw new Error('Please enter a valid email.');
+  if (!d.birthDate) throw new Error('Please enter your birth date.');
+  if (!d.birthTime) throw new Error('Please enter your birth time (approximate is fine if exact is not known).');
+  if (!d.birthPlace) throw new Error('Please enter your birth place.');
   return d;
 }
 
