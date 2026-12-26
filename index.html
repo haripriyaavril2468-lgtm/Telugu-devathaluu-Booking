@@ -439,6 +439,7 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
     <div class="card" id="slotCard" data-word="Time" data-float="♌">
       <h2><span class="n">3</span><span>Pick a time<span class="te">సమయాన్ని ఎంచుకోండి</span></span></h2>
       <p class="muted" id="slotHint">Select a date first.</p>
+      <p class="muted">Slots open 30 days in advance, every day at the slot time (11:00 AM, 5:00 PM, 7:30 PM IST). If a date is full, please check again when the next date opens.</p>
       <div class="slots" id="slots"></div>
     </div>
 
@@ -449,7 +450,9 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
       <label class="f">Email (receipt is sent here) *</label><input class="t" id="email" type="email" autocomplete="email">
       <label class="f">Birth date *</label><input class="t" id="bDate" type="date">
       <label class="f">Birth time * (exact time if known, otherwise approximate)</label><input class="t" id="bTime" type="time">
-      <label class="f">Birth place *</label><input class="t" id="bPlace" placeholder="City, State">
+      <label class="f">Gender *</label><select class="t" id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option></select>
+      <label class="f">Birth city *</label><input class="t" id="bCity" placeholder="City">
+      <label class="f">Birth state *</label><input class="t" id="bState" placeholder="State">
       <label class="f">Choose any two aspects of your life *<span class="te">మీ జీవితంలో ఏవైనా రెండు అంశాలను ఎంచుకోండి</span></label>
       <p class="muted" style="margin:0">Please choose only two, so your session can go deep instead of trying to cover everything at once.</p>
       <div class="aspects" id="aspects" role="group" aria-label="Choose any two aspects of your life"></div>
@@ -688,7 +691,7 @@ function updateButton() {
 function details() {
   const d = {
     service: state.service, name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
-    birthDate: $('bDate').value, birthTime: $('bTime').value, birthPlace: $('bPlace').value.trim(),
+    birthDate: $('bDate').value, birthTime: $('bTime').value, gender: $('gender').value, birthPlace: ($('bCity').value.trim() + ', ' + $('bState').value.trim()),
     aspects: state.aspects.slice(),
     question: 'Focus areas (2): ' + state.aspects.join(', ') + ($('question').value.trim() ? '\nQuestion: ' + $('question').value.trim() : ''),
   };
@@ -699,7 +702,9 @@ function details() {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) throw new Error('Please enter a valid email.');
   if (!d.birthDate) throw new Error('Please enter your birth date.');
   if (!d.birthTime) throw new Error('Please enter your birth time (approximate is fine if exact is not known).');
-  if (!d.birthPlace) throw new Error('Please enter your birth place.');
+  if (!d.gender) throw new Error('Please select your gender.');
+  if (!$('bCity').value.trim()) throw new Error('Please enter your birth city.');
+  if (!$('bState').value.trim()) throw new Error('Please enter your birth state.');
   return d;
 }
 
