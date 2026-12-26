@@ -414,7 +414,7 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
 
 <main>
   <!-- BOOKING -->
-  <section id="booking">
+  <div style="text-align:center;margin:10px 0"><span style="color:#ffe9b0;font-size:14px">English or Telugu? </span><button id="langEn" style="background:#ffd166;border:0;border-radius:20px;padding:6px 16px;font-weight:700">English</button> <button id="langTe" style="background:rgba(255,209,102,.2);color:#ffe9b0;border:1px solid #ffd166;border-radius:20px;padding:6px 16px;font-weight:700">తెలుగు</button></div><section id="booking">
     <div class="card" data-word="Consult" data-float="♈">
       <div style="margin:0 0 14px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(43,179,166,.18),rgba(233,185,73,.18));border:1px solid rgba(233,185,73,.7);box-shadow:0 0 18px rgba(233,185,73,.35);text-align:center"><b>✨ Slots open 30 days in advance, every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST ✨</b><br><span style="font-size:.92em">If a date is full, please check again the next day — new slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST.<br>🌙 From February, Sundays &amp; Mondays are my rest days — no consultations on those days, so I can come back fresh and fully present for you. 💛</span></div>
       <h2><span class="n">1</span><span>Choose your consultation<span class="te">మీ సంప్రదింపును ఎంచుకోండి</span></span></h2>
@@ -791,5 +791,13 @@ nav.children[0].onclick=function(){var i=Math.max(0,current-1);cards[i].scrollIn
 nav.children[1].onclick=function(){var i=Math.min(cards.length-1,current+1);cards[i].scrollIntoView({behavior:'smooth',block:'center'});};})();
 </script>
 
-</body>
+<script>
+const TE={'Choose your consultation':'మీ కన్సల్టేషన్ ఎంచుకోండి','Pick a date':'తేదీ ఎంచుకోండి','Pick a time':'సమయం ఎంచుకోండి','Your details':'మీ వివరాలు','What is this? · ఇది ఏమిటి?':'ఇది ఏమిటి?','Select a date first.':'ముందు తేదీ ఎంచుకోండి.','Pay & Book':'చెల్లించి బుక్ చేయండి','Secure payment by Razorpay · UPI, cards, netbanking':'Razorpay ద్వారా సురక్షిత చెల్లింపు · UPI, కార్డులు, నెట్‌బ్యాంకింగ్'};
+let lang='en'; const orig=new Map();
+function setLang(l){lang=l;document.querySelectorAll('*').forEach(el=>{if(el.children.length===0){const t=el.textContent.trim();if(!orig.has(el))orig.set(el,t);const o=orig.get(el);if(l==='te'&&TE[o])el.textContent=TE[o];else if(l==='en')el.textContent=o;}});
+document.getElementById('langEn').style.background=l==='en'?'#ffd166':'rgba(255,209,102,.2)';
+document.getElementById('langTe').style.background=l==='te'?'#ffd166':'rgba(255,209,102,.2)';}
+document.getElementById('langEn').onclick=()=>setLang('en');
+document.getElementById('langTe').onclick=()=>setLang('te');
+</script></body>
 </html>
