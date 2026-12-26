@@ -538,7 +538,7 @@ async function api(data) {
 /* ---- services ---- */
 function renderServices() {
   $('services').innerHTML = SERVICES.map(s =>
-    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this? · ఇది ఏమిటి?</summary><p>${s.desc}</p><p class="best">${s.best}</p></details></div>`).join('');
+    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this? · ఇది ఏమిటి?</summary><p>${s.desc}</p></details></div>`).join('');
   document.querySelectorAll('.svc').forEach(el => el.onclick = () => {
     state.service = el.dataset.id;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === el));
