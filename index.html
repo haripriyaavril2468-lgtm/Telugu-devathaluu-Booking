@@ -629,11 +629,21 @@ function updateMonthStamp() {
   }
   const note = $('releaseNote');
   if (note) {
-    note.textContent = free > 0
-      ? `✨ Update: ${free} slot${free === 1 ? '' : 's'} open now in this month · New dates open every day at 11:00 AM, 5:00 PM & 7:30 PM IST (30 days ahead) — if your date is not open yet, please check again tomorrow 💛`
-      : (unreleasedInMonth > 0
-        ? `✨ Update: released dates are full · ${unreleasedInMonth} more dates will open soon — new slots open every day at 11:00 AM, 5:00 PM & 7:30 PM IST, please check again tomorrow 💛`
-        : `✨ Update: this month is fully booked · new slots open every day at 11:00 AM, 5:00 PM & 7:30 PM IST 💛`);
+    const fmtD = ymd => { const [yy, mm, dd] = ymd.split('-').map(Number); return dd + ' ' + new Date(yy, mm - 1, 1).toLocaleString('en-IN', { month: 'short' }); };
+    const freeDates = [], soonDates = [];
+    for (let d = 1; d <= count; d++) {
+      const ymd = `${view.y}-${pad(view.m)}-${pad(d)}`;
+      if (ymd < todayYmd) continue;
+      if (ymd > releaseYmd) soonDates.push(ymd);
+      else if ((state.days[ymd] || []).length) freeDates.push(ymd);
+    }
+    const freeText = freeDates.length
+      ? freeDates.slice(0, 4).map(fmtD).join(', ') + (freeDates.length > 4 ? ` +${freeDates.length - 4} more dates` : '') + ` — ${free} slot${free === 1 ? '' : 's'} open now, book now 💛`
+      : 'no slots open right now in this month';
+    const soonText = soonDates.length
+      ? ` · ${fmtD(soonDates[0])}${soonDates.length > 1 ? '–' + fmtD(soonDates[soonDates.length - 1]) : ''} will open soon`
+      : '';
+    note.innerHTML = `✨ <b>Update:</b> ${freeText}${soonText}<br>New dates open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST (30 days ahead)`;
   }
   const text = $('monthStampText');
   let show = false;
@@ -643,10 +653,6 @@ function updateMonthStamp() {
     show = true;
   } else if (state.open !== false && free === 0 && releasedUpcoming > 0 && hasUnreleased) {
     text.innerHTML = `Released Dates Full<small>${unreleasedInMonth} dates will open soon · new slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST`;
-    text.className = 'small';
-    show = true;
-  } else if (state.open !== false && free > 0 && hasUnreleased) {
-    text.innerHTML = `More Dates Opening Soon<small>${unreleasedInMonth} dates yet to release · new slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST</small>`;
     text.className = 'small';
     show = true;
   } else if (state.open !== false && releasedUpcoming === 0 && hasUnreleased) {
