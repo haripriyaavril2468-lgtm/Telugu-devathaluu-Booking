@@ -361,7 +361,7 @@
   @media(max-width:560px){header,main,footer{margin-left:0;margin-right:0}.hero-art{width:min(92vw,560px)!important;max-width:92vw!important}}
 
   .step-arrows{display:none!important}
-</style>
+.star-eyes{display:inline-block;animation:starBob 1s ease-in-out infinite}@keyframes starBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.25) rotate(-8deg)}}</style>
 </head>
 <body>
 <canvas id="fireflies"></canvas>
@@ -540,7 +540,7 @@ async function api(data) {
 /* ---- services ---- */
 function renderServices() {
   $('services').innerHTML = SERVICES.map(s =>
-    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this?</summary><p>${s.desc}</p><p class="best">${s.best}</p></details></div>`).join('');
+    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this? <span style="color:#ffd166">→ Click here</span> <span class="star-eyes">🤩</span></summary><p>${s.desc}</p><p class="best">${s.best}</p></details></div>`).join('');
   document.querySelectorAll('.svc').forEach(el => el.onclick = () => {
     state.service = el.dataset.id;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === el));
