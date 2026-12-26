@@ -645,6 +645,10 @@ function updateMonthStamp() {
     text.innerHTML = `Released Dates Full<small>${unreleasedInMonth} dates will open soon · new slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST`;
     text.className = 'small';
     show = true;
+  } else if (state.open !== false && free > 0 && hasUnreleased) {
+    text.innerHTML = `More Dates Opening Soon<small>${unreleasedInMonth} dates yet to release · new slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST</small>`;
+    text.className = 'small';
+    show = true;
   } else if (state.open !== false && releasedUpcoming === 0 && hasUnreleased) {
     text.innerHTML = `Dates Open Soon<small>${unreleasedInMonth} dates will open soon for this month</small>`;
     text.className = 'small';
