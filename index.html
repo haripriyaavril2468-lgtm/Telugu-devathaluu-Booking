@@ -648,7 +648,7 @@ function updateMonthStamp() {
   const text = $('monthStampText');
   let show = false;
   if (state.open !== false && free === 0 && releasedUpcoming > 0 && !hasUnreleased) {
-    text.innerHTML = 'Fully Booked<small>New slots open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST — please check again then</small>';
+    text.innerHTML = 'Fully Booked<small>This month there are no slots to book. Please go to the next month in this calendar.</small>';
     text.className = '';
     show = true;
   } else if (state.open !== false && free === 0 && releasedUpcoming > 0 && hasUnreleased) {
