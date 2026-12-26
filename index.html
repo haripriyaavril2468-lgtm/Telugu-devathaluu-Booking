@@ -508,6 +508,10 @@ const SERVICES = [
 
 ];
 
+
+SERVICES[0].descTe='ఇది మీ జన్మ చక్రం చదవడం. సులభంగా చెప్పాలంటే:<br><br>• మీ బలాలు, మీ జీవితంలో పదేపదే వచ్చే నమూనాలు చూస్తాను<br>• ప్రస్తుత దశ ఏమిటో, అది మీకు ఏమిస్తుందో చెప్తాను<br>• ఇప్పుడు గ్రహాలు ఎక్కడున్నాయో, మీపై వాటి ప్రభావం చూస్తాను<br>• ఏదైనా ఎందుకు ఆలస్యం అవుతుందో, ఎప్పుడు మారుతుందో స్పష్టంగా చెప్తాను<br>• మీకు సహాయపడే సులభమైన పరిహారాలు కూడా చెప్తాను<br><br><span style="display:block;background:rgba(255,209,102,.14);border:1px solid #ffd166;border-radius:14px;padding:12px 14px;color:#ffe9b0">💛 మీ పుట్టిన తేదీ / సమయం సరిగ్గా తెలియకపోతే భయపడకండి — మీ కోసం టారో కార్డులు వాడి రీడింగ్ స్పష్టంగా చేస్తాను, అదే ₹2,499కే.</span>'; SERVICES[0].bestTe='';
+SERVICES[1].descTe='ఈ సెషన్‌లో అన్ని పద్ధతులు కలిసి ఉంటాయి — వేద జ్యోతిష్యం, టారో, లెనార్మాండ్, రూన్స్, వేరా సిబిల్లా. మీ చక్రం సమయాన్ని చూపిస్తుంది, కార్డులు ఇప్పుడు మీ జీవితంలో ఏం జరుగుతుందో స్పష్టంగా చూపిస్తాయి. అందుకే ఇది మరింత వివరమైన రీడింగ్.<br><br><b>మీ సెషన్‌లో ప్రతి పద్ధతి ఎలా మాట్లాడుతుంది</b>'; SERVICES[1].bestTe=SERVICES[1].best;
+window.__lang='en';
 const ASPECTS = [
   'Career & Job', 'Love & Relationships', 'Marriage', 'Finance & Money',
   'Business', 'Education', 'Health & Wellbeing', 'Family',
@@ -536,7 +540,7 @@ async function api(data) {
 /* ---- services ---- */
 function renderServices() {
   $('services').innerHTML = SERVICES.map(s =>
-    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this?</summary><p>${s.desc}</p><p class="best">${s.best}</p></details></div>`).join('');
+    `<div class="svc-wrap"><label class="svc" data-id="${s.id}"><input type="radio" name="svc" value="${s.id}"><b>${s.name}<span class="te">${s.te}</span></b><span class="p">${rupees(s.amount)}</span></label><details class="svc-desc"><summary>What is this?</summary><p>${window.__lang==='te'&&s.descTe?s.descTe:s.desc}</p><p class="best">${window.__lang==='te'&&s.bestTe!==undefined?s.bestTe:s.best}</p></details></div>`).join('');
   document.querySelectorAll('.svc').forEach(el => el.onclick = () => {
     state.service = el.dataset.id;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === el));
@@ -789,5 +793,32 @@ nav.children[0].onclick=function(){var i=Math.max(0,current-1);cards[i].scrollIn
 nav.children[1].onclick=function(){var i=Math.min(cards.length-1,current+1);cards[i].scrollIntoView({behavior:'smooth',block:'center'});};})();
 </script>
 
-</body>
+<script>
+const PAIRS=[
+['మీ సంప్రదింపును ఎంచుకోండి','Choose your consultation'],
+['ప్రతి సెషన్ 1 గంట 30 నిమిషాలు – WhatsApp వాయిస్ కాల్ ద్వారా.','Each session is 1 hour 30 minutes – on a WhatsApp voice call.'],
+['తేదీని ఎంచుకోండి','Pick a date'],['సమయాన్ని ఎంచుకోండి','Pick a time'],['మీ వివరాలు','Your details'],
+['మీ జీవితంలో ఏవైనా రెండు అంశాలను ఎంచుకోండి','Choose any two areas of your life'],
+['మీ బుకింగ్ నిర్ధారించబడింది','Your booking is confirmed'],
+['మీ సెషన్ సమయానికి మేము మీకు WhatsApp వాయిస్ కాల్ చేస్తాము.','We will call you on WhatsApp voice call at your session time.'],
+['3 sessions a day · grey dates are full or unavailable','రోజుకు 3 సెషన్లు · బూడిద తేదీలు నిండిపోయాయి లేదా అందుబాటులో లేవు'],
+['Select a date first.','ముందు తేదీ ఎంచుకోండి.'],
+['Full name *','పూర్తి పేరు *'],['WhatsApp number * (we will call you on this number)','WhatsApp నంబర్ * (ఈ నంబర్‌కే కాల్ చేస్తాము)'],
+['Email (receipt is sent here) *','ఈమెయిల్ (రసీదు ఇక్కడికి వస్తుంది) *'],['Birth date *','పుట్టిన తేదీ *'],
+['Birth time * (exact time if known, otherwise approximate)','పుట్టిన సమయం * (తెలిస్తే ఖచ్చితంగా, లేకపోతే సుమారుగా)'],
+['Gender *','లింగం *'],['Birth city *','పుట్టిన నగరం *'],['Birth state *','పుట్టిన రాష్ట్రం *'],
+['Please choose only two, so your session can go deep instead of trying to cover everything at once.','దయచేసి రెండు మాత్రమే ఎంచుకోండి, అప్పుడు మీ సెషన్ లోతుగా వెళ్తుంది.'],
+['Your question (optional)','మీ ప్రశ్న (ఐచ్ఛికం)'],['Scroll to book ↓','బుక్ చేయడానికి కిందికి వెళ్లండి ↓'],
+['Secure payment by Razorpay · UPI, cards, netbanking','Razorpay ద్వారా సురక్షిత చెల్లింపు · UPI, కార్డులు, నెట్‌బ్యాంకింగ్'],
+['Download / Print receipt','రసీదు డౌన్‌లోడ్ / ప్రింట్'],['Book another session','మరో సెషన్ బుక్ చేయండి']];
+function setLang(l){window.__lang=l;
+document.querySelectorAll('*').forEach(el=>{if(el.children.length===0){let t=el.textContent.trim();PAIRS.forEach(([te,en])=>{if(l==='te'&&t===en)el.textContent=te;if(l==='en'&&t===te)el.textContent=en;});}});
+document.querySelectorAll('.te').forEach(el=>el.style.display=l==='te'?'':'none');
+if(typeof renderServices==='function')renderServices();
+document.getElementById('langEn').style.background=l==='en'?'#ffd166':'rgba(255,209,102,.2)';
+document.getElementById('langTe').style.background=l==='te'?'#ffd166':'rgba(255,209,102,.2)';}
+document.getElementById('langEn').onclick=()=>setLang('en');
+document.getElementById('langTe').onclick=()=>setLang('te');
+setLang('en');
+</script></body>
 </html>
