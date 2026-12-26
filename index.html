@@ -533,7 +533,7 @@ function showMsg(text, ok) { const m = $('msg'); m.textContent = text; m.classNa
 function clearMsg() { $('msg').className = 'msg'; }
 
 async function api(data) {
-  const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+  const res = await fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
   return res.json();
 }
 
@@ -581,7 +581,7 @@ async function loadMonth() {
   $('prev').disabled = monthsAhead <= 0;
   $('next').disabled = monthsAhead >= MAX_MONTHS_AHEAD;
   try {
-    let res=await fetch(`${API}?action=month&ym=${ym}`).then(r=>r.json());
+    let res=await fetch(`${API}?action=month&ym=${ym}`, { credentials: 'omit', redirect: 'follow' }).then(r=>r.json());
     if (!res.ok) throw new Error(res.error);
     state.days = res.days;
     state.monthInfo = (typeof res.releasedDays === 'number') ? res : null;
