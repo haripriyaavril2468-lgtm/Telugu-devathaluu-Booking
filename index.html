@@ -434,7 +434,7 @@ addEventListener('resize',size);size();requestAnimationFrame(step);})();
         <div class="month-stamp hidden" id="monthStamp" aria-live="polite"><span id="monthStampText">Fully Booked</span></div>
       </div>
       <p class="muted">3 sessions a day · grey dates are full or unavailable</p>
-      <p class="muted" id="releaseNote"></p>
+      <p id="releaseNote" style="background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.55);border-radius:12px;padding:10px 14px;color:#ffe9b0;font-size:14px;text-align:center"></p>
     </div>
 
     <div class="card" id="slotCard" data-word="Time" data-float="♌">
@@ -629,9 +629,11 @@ function updateMonthStamp() {
   }
   const note = $('releaseNote');
   if (note) {
-    note.textContent = unreleasedInMonth > 0
-      ? `${releasedInMonth} of ${count} dates released · ${unreleasedInMonth} dates will open soon for this month (dates open ${(state.monthInfo && state.monthInfo.bookAheadDays) || RELEASE_DAYS} days ahead)`
-      : `${releasedInMonth} of ${count} dates released · no more dates to open for this month`;
+    note.textContent = free > 0
+      ? `✨ Update: ${free} slot${free === 1 ? '' : 's'} open now in this month · New dates open every day at 11:00 AM, 5:00 PM & 7:30 PM IST (30 days ahead) — if your date is not open yet, please check again tomorrow 💛`
+      : (unreleasedInMonth > 0
+        ? `✨ Update: released dates are full · ${unreleasedInMonth} more dates will open soon — new slots open every day at 11:00 AM, 5:00 PM & 7:30 PM IST, please check again tomorrow 💛`
+        : `✨ Update: this month is fully booked · new slots open every day at 11:00 AM, 5:00 PM & 7:30 PM IST 💛`);
   }
   const text = $('monthStampText');
   let show = false;
