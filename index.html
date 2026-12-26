@@ -581,7 +581,7 @@ async function loadMonth() {
   $('prev').disabled = monthsAhead <= 0;
   $('next').disabled = monthsAhead >= MAX_MONTHS_AHEAD;
   try {
-    let res; for(let a=0;a<3;a++){try{res=await fetch(`${API}?action=month&ym=${ym}`).then(r=>r.json());break;}catch(e){if(a===2)throw e;await new Promise(r=>setTimeout(r,1500));}}
+    let res; try{res=await fetch(`${API}?action=month&ym=${ym}`).then(r=>r.json());}catch(e){res=await new Promise((ok,no)=>{const cb='cb'+Date.now();window[cb]=d=>{delete window[cb];ok(d);};const sc=document.createElement('script');sc.src=`${API}?action=month&ym=${ym}&callback=${cb}`;sc.onerror=no;document.head.appendChild(sc);});}
     if (!res.ok) throw new Error(res.error);
     state.days = res.days;
     state.monthInfo = (typeof res.releasedDays === 'number') ? res : null;
