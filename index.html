@@ -645,7 +645,7 @@ function updateMonthStamp() {
       : '';
     note.innerHTML = freeDates.length
       ? `✨ <b>Update:</b> ${freeText}${soonText}<br>New dates open every day at 11:00 AM, 5:00 PM &amp; 7:30 PM IST (30 days ahead)`
-      : `✨ <b>Update:</b> no slots open in this month. Please go to the next month <button type="button" onclick="document.getElementById('next').click()" style="background:#ffd166;color:#3a2a00;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;font-weight:700;cursor:pointer;vertical-align:middle">→</button>`;
+      : `✨ <b>Update:</b> slots are booked for this month. New dates will open for next month — click here <button type="button" onclick="document.getElementById('next').click()" style="background:#ffd166;color:#3a2a00;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;font-weight:700;cursor:pointer;vertical-align:middle">→</button>`;
   }
   const text = $('monthStampText');
   let show = false;
