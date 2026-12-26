@@ -589,7 +589,7 @@ async function loadMonth() {
     $('closedNote').classList.toggle('hidden', state.open);
     updateButton();
   } catch (e) {
-    $('cal').innerHTML = '<p class="msg err" style="grid-column:1/-1">Could not load dates. Please refresh the page.</p>';
+    $('cal').innerHTML = '<p class="msg err" style="grid-column:1/-1">Could not load dates. (' + (e && e.message ? e.message : e) + ')</p>';
     return;
   }
   renderCal();
